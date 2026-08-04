@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Book Wishlist</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <header>
+
+        <h1>📚 My Book Wishlist</h1>
+        
+        <input 
+        id="searchBar" 
+        type="text" 
+        placeholder="🔍 Search books..."
+        oninput="searchBooks()">
+        
+        </header>
+
+
+
+<section class="top-ten">
+
+<h2>⭐ My Top 10 Books</h2>
+
+<div id="topTen"></div>
+
+</section>
+
+
+
+
+<main class="bookshelf">
+
+<div class="shelf" id="bookShelf">
+
+</div>
+
+</main>
+
+
+
+<button class="add-btn" onclick="addBook()">
+➕ Add Book
+</button>
+
+
+
+
+
+<div class="modal" id="bookModal">
+
+
+<div class="modal-content">
+
+
+<span class="close" onclick="closeModal()">
+✖
+</span>
+
+
+<h2>Edit Book</h2>
+
+
+
+<label>Title</label>
+<input id="title">
+
+
+
+<label>Author</label>
+<input id="author">
+
+
+
+<label>Rating</label>
+
+<select id="rating">
+
+<option value="0">No Rating</option>
+<option value="1">⭐</option>
+<option value="2">⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="5">⭐⭐⭐⭐⭐</option>
+
+</select>
+
+
+
+
+<label>Status</label>
+
+<select id="status">
+
+<option value="library">🔵 Library</option>
+<option value="online">🟢 Online</option>
+<option value="both">🟣 Both</option>
+<option value="none">⚪ None</option>
+
+</select>
+
+
+
+
+<label>Notes</label>
+
+<textarea id="notes"></textarea>
+
+
+
+
+
+<label>
+
+<input type="checkbox" id="favorite">
+
+Add to Top 10
+
+</label>
+
+
+
+<br>
+
+
+
+<label>
+
+<input type="checkbox" id="read">
+
+Read
+
+</label>
+
+
+
+
+
+<br><br>
+
+
+<div class="button-row">
+
+    <button class="save-btn" onclick="saveBook()">
+    Save
+    </button>
+    
+    
+    <button class="delete" onclick="deleteBook()">
+    Delete
+    </button>
+    
+    </div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

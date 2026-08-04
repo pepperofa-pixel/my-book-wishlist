@@ -3,6 +3,7 @@ let books = JSON.parse(localStorage.getItem("books")) || [];
 let currentBook = null;
 
 
+
 // DISPLAY BOOKS
 
 function displayBooks(list = books) {
@@ -16,33 +17,37 @@ function displayBooks(list = books) {
 
         let index = books.indexOf(book);
 
-
         let div = document.createElement("div");
 
-
-        div.className = "book " + book.status;
+        div.className = "book " + (book.status || "none");
 
 
         div.innerHTML = `
 
-        ${book.read ? "" : '<span class="unread-dot"></span>'}
+            ${book.read
+                ? ""
+                : '<span class="unread-dot"></span>'
+            }
 
-        <div>
-        ${book.title || "Untitled"}
+            <div>
 
-        <br>
+                ${book.title || "Untitled"}
 
-        ${book.rating ? "⭐".repeat(book.rating) : ""}
-        </div>
+                <br>
+
+                ${book.rating
+                    ? "⭐".repeat(book.rating)
+                    : ""
+                }
+
+            </div>
 
         `;
 
 
         div.onclick = () => openBook(index);
 
-
         shelf.appendChild(div);
-
 
     });
 
@@ -54,54 +59,47 @@ function displayBooks(list = books) {
 
 
 
-
-// TOP TEN DISPLAY
+// TOP 10
 
 function displayTopTen() {
 
-
     let top = document.getElementById("topTen");
-
 
     top.innerHTML = "";
 
 
     books
 
-    .filter(book => book.favorite)
+        .filter(book => book.favorite)
 
-    .slice(0,10)
+        .slice(0, 10)
 
-    .forEach(book => {
+        .forEach(book => {
 
+            let div = document.createElement("div");
 
-        let div = document.createElement("div");
-
-
-        div.className = "top-book";
+            div.className = "top-book";
 
 
-        div.innerHTML = `
+            div.innerHTML = `
 
-        ${book.title}
+                ${book.title || "Untitled"}
 
-        <br>
+                <br>
 
-        ${book.rating ? "⭐".repeat(book.rating) : ""}
+                ${book.rating
+                    ? "⭐".repeat(book.rating)
+                    : ""
+                }
 
-        `;
+            `;
 
 
-        top.appendChild(div);
+            top.appendChild(div);
 
-
-    });
-
+        });
 
 }
-
-
-
 
 
 
@@ -110,91 +108,81 @@ function displayTopTen() {
 
 function addBook() {
 
-
     books.push({
 
-        title:"New Book",
+        title: "New Book",
 
-        author:"",
+        author: "",
 
-        rating:0,
+        rating: 0,
 
-        status:"none",
+        status: "none",
 
-        notes:"",
+        notes: "",
 
-        favorite:false,
+        favorite: false,
 
-        read:false
+        read: false
 
     });
 
 
-
     saveData();
 
-
     openBook(books.length - 1);
-
 
 }
 
 
 
 
-
-
-
-// OPEN BOOK EDIT WINDOW
+// OPEN BOOK
 
 function openBook(index) {
 
-
     currentBook = index;
-
 
     let b = books[index];
 
 
-    document.getElementById("title").value = b.title;
+    document.getElementById("title").value =
+        b.title || "";
 
-    document.getElementById("author").value = b.author;
+    document.getElementById("author").value =
+        b.author || "";
 
-    document.getElementById("rating").value = b.rating;
+    document.getElementById("rating").value =
+        b.rating || 0;
 
-    document.getElementById("status").value = b.status;
+    document.getElementById("status").value =
+        b.status || "none";
 
-    document.getElementById("notes").value = b.notes;
+    document.getElementById("notes").value =
+        b.notes || "";
 
-    document.getElementById("favorite").checked = b.favorite;
+    document.getElementById("favorite").checked =
+        !!b.favorite;
 
-    document.getElementById("read").checked = b.read;
+    document.getElementById("read").checked =
+        !!b.read;
 
 
-
-    document.getElementById("bookModal").style.display = "block";
-
+    document.getElementById("bookModal").style.display =
+        "block";
 
 }
 
 
 
 
-
-
-
-// CLOSE WINDOW
+// CLOSE POPUP
 
 function closeModal() {
 
-
-    document.getElementById("bookModal").style.display = "none";
-
+    document.getElementById("bookModal").style.display =
+        "none";
 
 }
-
-
-
 
 
 
@@ -203,53 +191,54 @@ function closeModal() {
 
 function saveBook() {
 
+    if (currentBook === null) {
+        return;
+    }
+
 
     let b = books[currentBook];
 
 
-    b.title = document.getElementById("title").value;
+    b.title =
+        document.getElementById("title").value;
 
+    b.author =
+        document.getElementById("author").value;
 
-    b.author = document.getElementById("author").value;
+    b.rating =
+        parseInt(
+            document.getElementById("rating").value
+        ) || 0;
 
+    b.status =
+        document.getElementById("status").value;
 
-    b.rating = parseInt(
-        document.getElementById("rating").value
-    );
-
-
-    b.status = document.getElementById("status").value;
-
-
-    b.notes = document.getElementById("notes").value;
-
+    b.notes =
+        document.getElementById("notes").value;
 
     b.favorite =
-    document.getElementById("favorite").checked;
-
+        document.getElementById("favorite").checked;
 
     b.read =
-    document.getElementById("read").checked;
-
+        document.getElementById("read").checked;
 
 
     saveData();
 
-
     closeModal();
-
 
 }
 
 
 
 
-
-
-
-// DELETE WITH CONFIRMATION
+// DELETE BOOK
 
 function deleteBook() {
+
+    if (currentBook === null) {
+        return;
+    }
 
 
     let confirmDelete = confirm(
@@ -257,184 +246,209 @@ function deleteBook() {
     );
 
 
-    if(confirmDelete) {
+    if (confirmDelete) {
 
-
-        books.splice(currentBook,1);
-
+        books.splice(currentBook, 1);
 
         saveData();
 
-
         closeModal();
 
+        currentBook = null;
 
     }
-
 
 }
 
 
 
 
-
-
-
-// SEARCH BOOKS
+// SEARCH
 
 function searchBooks() {
 
-
     let search = document
 
-    .getElementById("searchBar")
+        .getElementById("searchBar")
 
-    .value
+        .value
 
-    .toLowerCase();
-
-
-
-    let results = books.filter(book =>
+        .toLowerCase();
 
 
-        book.title
+    let results = books.filter(book => {
 
-        .toLowerCase()
+        let title =
+            (book.title || "").toLowerCase();
 
-        .includes(search)
+        let author =
+            (book.author || "").toLowerCase();
 
 
-    );
+        return (
+            title.includes(search) ||
+            author.includes(search)
+        );
+
+    });
 
 
     displayBooks(results);
 
-
 }
 
 
 
 
-
-
-
-// SAVE EVERYTHING
+// SAVE TO BROWSER
 
 function saveData() {
 
-
     localStorage.setItem(
-
         "books",
-
         JSON.stringify(books)
-
     );
 
 
     displayBooks();
 
-
 }
 
 
 
 
-
-
-
-// FIX OLD BOOKS WITHOUT NEW FEATURES
-
-books.forEach(book => {
-
-
-    if(book.read === undefined)
-
-        book.read = false;
-
-
-
-    if(book.favorite === undefined)
-
-        book.favorite = false;
-
-
-});
-
-
-
-saveData();
-
-displayBooks();
-// EXPORT ENTIRE LIBRARY
+// EXPORT LIBRARY
 
 function exportBooks() {
 
-    const data = JSON.stringify(books, null, 2);
+    const data =
+        JSON.stringify(books, null, 2);
 
-    const blob = new Blob([data], {
-        type: "application/json"
-    });
 
-    const url = URL.createObjectURL(blob);
+    const blob = new Blob(
+        [data],
+        {
+            type: "application/json"
+        }
+    );
 
-    const link = document.createElement("a");
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
 
     link.href = url;
 
-    link.download = "my-book-library.json";
+    link.download =
+        "my-book-library.json";
+
+
+    document.body.appendChild(link);
 
     link.click();
 
+    document.body.removeChild(link);
+
+
     URL.revokeObjectURL(url);
+
 }
 
 
 
-// IMPORT ENTIRE LIBRARY
+
+// IMPORT LIBRARY
 
 function importBooks(event) {
 
-    const file = event.target.files[0];
+    const file =
+        event.target.files[0];
+
 
     if (!file) {
         return;
     }
 
-    const reader = new FileReader();
+
+    const reader =
+        new FileReader();
+
 
     reader.onload = function(e) {
 
         try {
 
-            const importedBooks = JSON.parse(e.target.result);
+            const importedBooks =
+                JSON.parse(e.target.result);
+
 
             if (!Array.isArray(importedBooks)) {
-                alert("That file doesn't contain a valid book library.");
+
+                alert(
+                    "That file doesn't contain a valid book library."
+                );
+
                 return;
+
             }
 
-            const replaceLibrary = confirm(
-                "Import these books and replace your current library?"
-            );
+
+            const replaceLibrary =
+                confirm(
+                    "Import these books and replace your current library?"
+                );
+
 
             if (!replaceLibrary) {
                 return;
             }
 
+
             books = importedBooks;
+
+
+            books.forEach(book => {
+
+                if (book.read === undefined) {
+                    book.read = false;
+                }
+
+                if (book.favorite === undefined) {
+                    book.favorite = false;
+                }
+
+                if (!book.status) {
+                    book.status = "none";
+                }
+
+                if (book.rating === undefined) {
+                    book.rating = 0;
+                }
+
+                if (!book.notes) {
+                    book.notes = "";
+                }
+
+            });
+
 
             localStorage.setItem(
                 "books",
                 JSON.stringify(books)
             );
 
+
             displayBooks();
+
 
             alert(
                 `Successfully imported ${books.length} books! 📚`
             );
+
 
         } catch (error) {
 
@@ -446,6 +460,55 @@ function importBooks(event) {
 
     };
 
+
     reader.readAsText(file);
 
+
+    // Allows the same file to be selected again later.
+
+    event.target.value = "";
+
 }
+
+
+
+
+// UPDATE OLD BOOKS
+
+books.forEach(book => {
+
+    if (book.read === undefined) {
+        book.read = false;
+    }
+
+
+    if (book.favorite === undefined) {
+        book.favorite = false;
+    }
+
+
+    if (!book.status) {
+        book.status = "none";
+    }
+
+
+    if (book.rating === undefined) {
+        book.rating = 0;
+    }
+
+
+    if (!book.notes) {
+        book.notes = "";
+    }
+
+});
+
+
+
+localStorage.setItem(
+    "books",
+    JSON.stringify(books)
+);
+
+
+displayBooks();

@@ -1,48 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>My Book Wishlist</title>
+    <meta charset="UTF-8">
 
-<link rel="stylesheet" href="style.css">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="My Bookshelf"
+    >
+
+    <meta
+        name="theme-color"
+        content="#321b0d"
+    >
+
+    <title>My Book Wishlist</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <link
+        rel="apple-touch-icon"
+        href="https://dummyimage.com/180x180/6b3e1e/ffffff.png&text=%F0%9F%93%9A"
+    >
+
+    <link rel="stylesheet" href="style.css">
 
 </head>
+
 
 <body>
 
 
-    <header>
+<header>
 
-        <h1>📚 My Book Wishlist</h1>
-        
-        <input 
-        id="searchBar" 
-        type="text" 
+    <h1>📚 My Book Wishlist</h1>
+
+    <input
+        id="searchBar"
+        type="text"
         placeholder="🔍 Search books..."
-        oninput="searchBooks()">
-        
-        </header>
+        oninput="searchBooks()"
+    >
+
+</header>
 
 
 
 <section class="top-ten">
 
-<h2>⭐ My Top 10 Books</h2>
+    <h2>⭐ My Top 10 Books</h2>
 
-<div id="topTen"></div>
+    <div id="topTen"></div>
 
 </section>
 
 
 
-
 <main class="bookshelf">
 
-<div class="shelf" id="bookShelf">
+    <div
+        class="shelf"
+        id="bookShelf"
+    >
 
-</div>
+    </div>
 
 </main>
 
@@ -50,16 +92,26 @@
 
 <div class="library-buttons">
 
-    <button class="add-btn" onclick="addBook()">
+    <button
+        class="add-btn"
+        onclick="addBook()"
+    >
         ➕ Add Book
     </button>
 
-    <button class="export-btn" onclick="exportBooks()">
+
+    <button
+        class="export-btn"
+        onclick="exportBooks()"
+    >
         📤 Export Library
     </button>
 
+
     <label class="import-btn">
+
         📥 Import Library
+
         <input
             type="file"
             id="importFile"
@@ -67,6 +119,7 @@
             onchange="importBooks(event)"
             hidden
         >
+
     </label>
 
 </div>
@@ -74,119 +127,139 @@
 
 
 
+<!-- BOOK EDIT POPUP -->
 
-<div class="modal" id="bookModal">
+<div
+    class="modal"
+    id="bookModal"
+>
 
+    <div class="modal-content">
 
-<div class="modal-content">
-
-
-<span class="close" onclick="closeModal()">
-✖
-</span>
-
-
-<h2>Edit Book</h2>
-
-
-
-<label>Title</label>
-<input id="title">
+        <span
+            class="close"
+            onclick="closeModal()"
+        >
+            ✖
+        </span>
 
 
-
-<label>Author</label>
-<input id="author">
+        <h2>Edit Book</h2>
 
 
 
-<label>Rating</label>
+        <label>Title</label>
 
-<select id="rating">
-
-<option value="0">No Rating</option>
-<option value="1">⭐</option>
-<option value="2">⭐⭐</option>
-<option value="3">⭐⭐⭐</option>
-<option value="4">⭐⭐⭐⭐</option>
-<option value="5">⭐⭐⭐⭐⭐</option>
-
-</select>
+        <input
+            id="title"
+            type="text"
+        >
 
 
 
+        <label>Author</label>
 
-<label>Status</label>
-
-<select id="status">
-
-<option value="library">🔵 Library</option>
-<option value="online">🟢 Online</option>
-<option value="both">🟣 Both</option>
-<option value="none">⚪ None</option>
-
-</select>
+        <input
+            id="author"
+            type="text"
+        >
 
 
 
+        <label>Rating</label>
 
-<label>Notes</label>
+        <select id="rating">
 
-<textarea id="notes"></textarea>
+            <option value="0">No Rating</option>
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
 
-
-
-
-
-<label>
-
-<input type="checkbox" id="favorite">
-
-Add to Top 10
-
-</label>
+        </select>
 
 
 
-<br>
+        <label>Status</label>
+
+        <select id="status">
+
+            <option value="library">
+                🔵 Library
+            </option>
+
+            <option value="online">
+                🟢 Online
+            </option>
+
+            <option value="both">
+                🟣 Both
+            </option>
+
+            <option value="none">
+                ⚪ None
+            </option>
+
+        </select>
 
 
 
-<label>
+        <label>Notes</label>
 
-<input type="checkbox" id="read">
-
-Read
-
-</label>
+        <textarea id="notes"></textarea>
 
 
 
+        <label class="checkbox-label">
+
+            <input
+                type="checkbox"
+                id="favorite"
+            >
+
+            Add to Top 10
+
+        </label>
 
 
-<br><br>
+
+        <label class="checkbox-label">
+
+            <input
+                type="checkbox"
+                id="read"
+            >
+
+            Read
+
+        </label>
 
 
-<div class="button-row">
 
-    <button class="save-btn" onclick="saveBook()">
-    Save
-    </button>
-    
-    
-    <button class="delete" onclick="deleteBook()">
-    Delete
-    </button>
-    
+        <div class="button-row">
+
+            <button
+                class="save-btn"
+                onclick="saveBook()"
+            >
+                Save
+            </button>
+
+
+            <button
+                class="delete"
+                onclick="deleteBook()"
+            >
+                Delete
+            </button>
+
+        </div>
+
+
     </div>
 
-
-
 </div>
-
-</div>
-
-
 
 
 
@@ -194,4 +267,5 @@ Read
 
 
 </body>
+
 </html>

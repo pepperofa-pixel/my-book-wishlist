@@ -367,3 +367,85 @@ books.forEach(book => {
 saveData();
 
 displayBooks();
+// EXPORT ENTIRE LIBRARY
+
+function exportBooks() {
+
+    const data = JSON.stringify(books, null, 2);
+
+    const blob = new Blob([data], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "my-book-library.json";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+
+
+// IMPORT ENTIRE LIBRARY
+
+function importBooks(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        try {
+
+            const importedBooks = JSON.parse(e.target.result);
+
+            if (!Array.isArray(importedBooks)) {
+                alert("That file doesn't contain a valid book library.");
+                return;
+            }
+
+            const replaceLibrary = confirm(
+                "Import these books and replace your current library?"
+            );
+
+            if (!replaceLibrary) {
+                return;
+            }
+
+            books = importedBooks;
+
+            localStorage.setItem(
+                "books",
+                JSON.stringify(books)
+            );
+
+            displayBooks();
+
+            alert(
+                `Successfully imported ${books.length} books! 📚`
+            );
+
+        } catch (error) {
+
+            alert(
+                "Something went wrong while importing the library."
+            );
+
+        }
+
+    };
+
+    reader.readAsText(file);
+
+}

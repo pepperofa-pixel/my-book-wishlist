@@ -48,9 +48,28 @@
 
 
 
-<button class="add-btn" onclick="addBook()">
-➕ Add Book
-</button>
+<div class="library-buttons">
+
+    <button class="add-btn" onclick="addBook()">
+        ➕ Add Book
+    </button>
+
+    <button class="export-btn" onclick="exportBooks()">
+        📤 Export Library
+    </button>
+
+    <label class="import-btn">
+        📥 Import Library
+        <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            onchange="importBooks(event)"
+            hidden
+        >
+    </label>
+
+</div>
 
 
 

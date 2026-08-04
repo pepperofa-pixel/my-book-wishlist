@@ -516,3 +516,38 @@ body {
             padding:10px 20px;
             
             }
+            .library-buttons {
+                position: fixed;
+                bottom: 25px;
+                right: 25px;
+            
+                display: flex;
+                gap: 10px;
+            
+                align-items: center;
+            }
+            
+            .library-buttons button,
+            .import-btn {
+                padding: 12px 18px;
+                border: none;
+                border-radius: 25px;
+                font-size: 15px;
+                cursor: pointer;
+                font-family: Georgia, serif;
+            }
+            
+            .add-btn {
+                position: static;
+                background: #d49a35;
+            }
+            
+            .export-btn {
+                background: #3d8b5b;
+                color: white;
+            }
+            
+            .import-btn {
+                background: #4b73b8;
+                color: white;
+            }

@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="My Bookshelf">
   <link rel="manifest" href="manifest.json">
   <title>My Bookshelf</title>
@@ -13,94 +13,96 @@
 </head>
 
 <body>
-
-  <header class="app-header">
-    <div class="header-top">
-      <div>
-        <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
-        <h1>My Bookshelf<span>.</span></h1>
-        <p class="subtitle">A little place for all your stories.</p>
-      </div>
-      <div class="header-icon">📖</div>
-    </div>
-
-    <div class="search-container">
-      <span>⌕</span>
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search your books..."
-        oninput="searchBooks()"
-      >
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">b.</span>
+        <span>my bookshelf</span>
+      </a>
+      <span class="header-note">YOUR PERSONAL READING SPACE</span>
     </div>
   </header>
 
-  <main class="main-content">
+  <main class="main">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR COLLECTION</p>
+        <h1>Books worth keeping.</h1>
+        <p class="welcome-text">Every story, all in one place.</p>
+      </div>
+      <button class="add-button" onclick="addBook()">＋ Add a book</button>
+    </section>
 
     <section class="top-section">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">YOUR ALL-TIME FAVORITES</p>
-          <h2>Top 10</h2>
+          <p class="eyebrow">THE BEST OF THE BEST</p>
+          <h2>Your top 10</h2>
         </div>
-        <span class="section-icon">✦</span>
+        <span class="subtle-label">FAVORITES</span>
       </div>
       <div id="topTen" class="top-ten"></div>
     </section>
 
     <section class="library-section">
-      <div class="section-heading">
+      <div class="library-heading">
         <div>
-          <p class="eyebrow">EVERY STORY, ALL IN ONE PLACE</p>
-          <h2>My Library</h2>
+          <p class="eyebrow">ALL YOUR STORIES</p>
+          <h2>Your library</h2>
         </div>
-        <span class="library-count" id="bookCount"></span>
+        <span id="bookCount" class="book-count"></span>
       </div>
 
-      <div class="library-toolbar">
-        <button class="add-button" onclick="addBook()">
-          <span>＋</span> Add a book
-        </button>
+      <div class="library-controls">
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search titles or authors..."
+            oninput="searchBooks()"
+          >
+        </div>
 
-        <div class="toolbar-secondary">
+        <div class="data-buttons">
           <button onclick="exportBooks()">Export</button>
           <button onclick="document.getElementById('importFile').click()">Import</button>
           <input
             type="file"
             id="importFile"
             accept=".json"
-            onchange="importBooks(event)"
             hidden
+            onchange="importBooks(event)"
           >
         </div>
       </div>
 
       <div id="bookShelf" class="bookshelf"></div>
+      <p id="emptyMessage" class="empty-message" hidden>No books found. Try another search.</p>
     </section>
-
   </main>
 
   <div id="bookModal" class="modal">
     <div class="modal-content">
-      <button class="close-button" onclick="closeModal()">×</button>
+      <button class="close-button" onclick="closeModal()" aria-label="Close">×</button>
 
-      <p class="eyebrow">BOOK DETAILS</p>
-      <h2>Edit Book</h2>
+      <p class="eyebrow">YOUR BOOK DETAILS</p>
+      <h2>Edit book</h2>
 
       <label for="title">Title</label>
-      <input id="title" type="text">
+      <input id="title" type="text" placeholder="Book title">
 
       <label for="author">Author</label>
-      <input id="author" type="text">
+      <input id="author" type="text" placeholder="Author name">
 
-      <label for="rating">Rating</label>
+      <label for="rating">Your rating</label>
       <select id="rating">
         <option value="0">Not rated</option>
-        <option value="1">⭐</option>
-        <option value="2">⭐⭐</option>
-        <option value="3">⭐⭐⭐</option>
-        <option value="4">⭐⭐⭐⭐</option>
-        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="1">1 star</option>
+        <option value="2">2 stars</option>
+        <option value="3">3 stars</option>
+        <option value="4">4 stars</option>
+        <option value="5">5 stars</option>
       </select>
 
       <label for="status">Where is this book?</label>
@@ -112,16 +114,16 @@
       </select>
 
       <label for="notes">Notes</label>
-      <textarea id="notes"></textarea>
+      <textarea id="notes" placeholder="Your thoughts about this book..."></textarea>
 
       <div class="checkbox-row">
         <label><input type="checkbox" id="favorite"> Top 10 favorite</label>
-        <label><input type="checkbox" id="read"> Read</label>
+        <label><input type="checkbox" id="read"> I've read this</label>
       </div>
 
       <div class="modal-buttons">
-        <button class="save-button" onclick="saveBook()">Save</button>
         <button class="delete-button" onclick="deleteBook()">Delete</button>
+        <button class="save-button" onclick="saveBook()">Save changes</button>
       </div>
     </div>
   </div>
@@ -129,4 +131,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-

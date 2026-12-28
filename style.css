@@ -403,3 +403,52 @@ button {
     padding: 25px 20px;
   }
 }
+
+/* LAYOUT FIX */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: block !important;
+  overflow-x: hidden;
+}
+
+.app-header {
+  width: 100%;
+  padding: 45px max(6%, calc((100% - 1200px) / 2));
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 6%;
+}
+
+.header-top,
+.search-container {
+  width: 100%;
+}
+
+.bookshelf {
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.top-ten {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 28px 20px;
+  }
+
+  .main-content {
+    padding: 28px 20px;
+  }
+}
+

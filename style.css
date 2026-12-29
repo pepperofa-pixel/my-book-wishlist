@@ -471,3 +471,13 @@ body {
 .top-section {
   margin-bottom: 45px;
 }
+.top-section {
+  display: block;
+  width: 100%;
+  margin-bottom: 70px !important;
+  padding-bottom: 30px !important;
+}
+
+#bookShelf {
+  margin-top: 40px !important;
+}

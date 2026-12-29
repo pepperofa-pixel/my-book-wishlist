@@ -453,3 +453,8 @@ body {
     height: 150px;
   }
 }
+/* SEPARATE TOP 10 FROM THE BOOKSHELF */
+
+#bookShelf {
+  margin-top: 40px !important;
+}

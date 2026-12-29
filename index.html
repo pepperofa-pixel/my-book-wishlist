@@ -28,19 +28,51 @@
 
 
     <section class="library-section">
-      <div class="library-heading">
-        <p class="eyebrow">ALL YOUR STORIES</p>
-        <h2>Your library</h2>
-        <p id="bookCount" class="book-count"></p>
-      </div>
-      <section class="top-section">
-      <div class="section-heading">
-        <p class="eyebrow">THE BEST OF THE BEST</p>
-        <h2>Your top 10</h2>
-        <p class="section-description">Your favorite reads, all together.</p>
-      </div>
-      <div id="topTen" class="top-ten"></div>
-    </section>
+  <div class="library-heading">
+    <p class="eyebrow">ALL YOUR STORIES</p>
+    <h2>Your library</h2>
+    <p id="bookCount" class="book-count"></p>
+  </div>
+
+  <div class="library-controls">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search titles or authors..."
+        oninput="searchBooks()"
+      >
+    </div>
+
+    <div class="data-buttons">
+      <button onclick="exportBooks()">Export</button>
+      <button onclick="document.getElementById('importFile').click()">Import</button>
+      <input
+        type="file"
+        id="importFile"
+        accept=".json"
+        hidden
+        onchange="importBooks(event)"
+      >
+    </div>
+  </div>
+
+  <section class="top-section">
+    <div class="section-heading">
+      <p class="eyebrow">THE BEST OF THE BEST</p>
+      <h2>Your top 10</h2>
+      <p class="section-description">Your favorite reads, all together.</p>
+    </div>
+    <div id="topTen" class="top-ten"></div>
+  </section>
+
+  <div id="bookShelf" class="bookshelf"></div>
+
+  <p id="emptyMessage" class="empty-message" hidden>
+    No books found. Try another search.
+  </p>
+</section>
 
       <div class="library-controls">
         <div class="search-box">

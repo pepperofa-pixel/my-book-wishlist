@@ -187,6 +187,11 @@ function searchBooks() {
   const searchInput = document.getElementById("searchInput");
   const search = searchInput.value.toLowerCase().trim();
 
+  const topSection = document.querySelector(".top-section");
+
+  // Hide Top 10 while searching
+  topSection.style.display = search ? "none" : "";
+
   const results = books.filter(book => {
     const title = (book.title || "").toLowerCase();
     const author = (book.author || "").toLowerCase();

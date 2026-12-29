@@ -303,13 +303,17 @@ body {
   color: #a65f5b;
 }
 
+
+/* RESPONSIVE LAYOUT */
+
 @media (max-width: 760px) {
   .top-ten {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .bookshelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(170px, 190px));
+    justify-content: center;
   }
 }
 
@@ -323,13 +327,23 @@ body {
   }
 
   .bookshelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 190px));
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .book {
+    height: 150px;
+    min-height: 150px;
   }
 
   .header-inner {
     padding: 0 15px;
   }
 }
+
+/* HEADER */
+
 .site-name {
   color: #292824;
   font-family: 'Manrope', sans-serif;

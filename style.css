@@ -610,4 +610,78 @@ h2 {
     padding-top: 35px;
   }
 }
+/* CENTER THE TEXT */
+.welcome {
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome > div {
+  width: 100%;
+  text-align: center;
+}
+
+.section-heading,
+.library-heading {
+  justify-content: center;
+  text-align: center;
+}
+
+.section-heading > div,
+.library-heading > div {
+  width: 100%;
+  text-align: center;
+}
+
+.subtle-label,
+.book-count {
+  display: none;
+}
+
+/* CENTER BOOK CARD CONTENT */
+.book {
+  align-items: center;
+  text-align: center;
+}
+
+.book-topline,
+.book-bottom {
+  width: 100%;
+}
+
+.book-title,
+.book-author {
+  width: 100%;
+  text-align: center;
+}
+
+.top-book {
+  align-items: center;
+  text-align: center;
+}
+
+/* CENTER SEARCH AND BUTTONS */
+.library-controls {
+  align-items: center;
+  flex-direction: column;
+}
+
+.search-box {
+  width: min(100%, 450px);
+}
+
+.data-buttons {
+  justify-content: center;
+}
+
+/* MOBILE */
+@media (max-width: 520px) {
+  .welcome {
+    align-items: center;
+  }
+
+  .welcome > div {
+    text-align: center;
+  }
+}
 

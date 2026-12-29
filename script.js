@@ -189,9 +189,6 @@ function searchBooks() {
 
   const topSection = document.querySelector(".top-section");
 
-  // Hide Top 10 while searching
-  topSection.style.display = search ? "none" : "";
-
   const results = books.filter(book => {
     const title = (book.title || "").toLowerCase();
     const author = (book.author || "").toLowerCase();
@@ -200,6 +197,10 @@ function searchBooks() {
   });
 
   displayBooks(results);
+
+  if (topSection) {
+    topSection.hidden = search.length > 0;
+  }
 }
 
 // SAVE DATA

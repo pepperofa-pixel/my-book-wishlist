@@ -684,4 +684,52 @@ h2 {
     text-align: center;
   }
 }
+/* FINAL CENTERING FIX */
+.welcome {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.welcome > div {
+  width: 100%;
+  text-align: center !important;
+}
+
+.section-heading,
+.library-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.section-heading > div,
+.library-heading > div {
+  text-align: center !important;
+  width: 100%;
+}
+
+.library-controls {
+  justify-content: center !important;
+}
+
+.book {
+  text-align: center !important;
+}
+
+.book-title,
+.book-author {
+  text-align: center !important;
+}
+
+.top-book {
+  text-align: center !important;
+}
+
+.top-book-title,
+.top-book-rating {
+  text-align: center !important;
+}
 

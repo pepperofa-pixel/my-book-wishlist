@@ -43,14 +43,13 @@ body {
   font-weight: 800;
   letter-spacing: 1.5px;
 }
-
 .header-note {
-  font-family: 'Manrope", sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 14px;
   font-weight: 800;
-  color: #85827d;
   letter-spacing: 1.5px;
 }
+
 
 /* MAIN LAYOUT */
 

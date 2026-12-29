@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,10 +8,10 @@
   <meta name="apple-mobile-web-app-title" content="My Bookshelf">
   <link rel="manifest" href="manifest.json">
   <title>My Bookshelf</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
-
 <body>
+
   <header class="header">
     <div class="header-inner">
       <a class="brand" href="#">
@@ -24,33 +23,28 @@
   </header>
 
   <main class="main">
+
     <section class="welcome">
-      <div>
-        <p class="eyebrow">YOUR COLLECTION</p>
-        <h1>Books worth keeping.</h1>
-        <p class="welcome-text">Every story, all in one place.</p>
-      </div>
+      <p class="eyebrow">YOUR COLLECTION</p>
+      <h1>Books worth keeping.</h1>
+      <p class="welcome-text">Every story, all in one place.</p>
       <button class="add-button" onclick="addBook()">＋ Add a book</button>
     </section>
 
     <section class="top-section">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE BEST OF THE BEST</p>
-          <h2>Your top 10</h2>
-        </div>
-        <span class="subtle-label">FAVORITES</span>
+        <p class="eyebrow">THE BEST OF THE BEST</p>
+        <h2>Your top 10</h2>
+        <p class="section-description">Your favorite reads, all together.</p>
       </div>
       <div id="topTen" class="top-ten"></div>
     </section>
 
     <section class="library-section">
       <div class="library-heading">
-        <div>
-          <p class="eyebrow">ALL YOUR STORIES</p>
-          <h2>Your library</h2>
-        </div>
-        <span id="bookCount" class="book-count"></span>
+        <p class="eyebrow">ALL YOUR STORIES</p>
+        <h2>Your library</h2>
+        <p id="bookCount" class="book-count"></p>
       </div>
 
       <div class="library-controls">
@@ -78,8 +72,11 @@
       </div>
 
       <div id="bookShelf" class="bookshelf"></div>
-      <p id="emptyMessage" class="empty-message" hidden>No books found. Try another search.</p>
+      <p id="emptyMessage" class="empty-message" hidden>
+        No books found. Try another search.
+      </p>
     </section>
+
   </main>
 
   <div id="bookModal" class="modal">
@@ -98,11 +95,11 @@
       <label for="rating">Your rating</label>
       <select id="rating">
         <option value="0">Not rated</option>
-        <option value="1">1 star</option>
-        <option value="2">2 stars</option>
-        <option value="3">3 stars</option>
-        <option value="4">4 stars</option>
-        <option value="5">5 stars</option>
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
       </select>
 
       <label for="status">Where is this book?</label>
@@ -128,6 +125,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

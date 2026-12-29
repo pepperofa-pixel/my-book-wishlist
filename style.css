@@ -99,10 +99,15 @@ body {
 
 /* TOP 10 */
 
+/* EXTRA SPACE BETWEEN TOP 10 AND LIBRARY */
+
 .top-section {
-  width: 100%;
-  padding: 0 0 35px;
-  margin-bottom: 0;
+  padding-bottom: 180px !important;
+  margin-bottom: 0 !important;
+}
+
+#bookShelf {
+  margin-top: 0 !important;
 }
 
 .section-heading,

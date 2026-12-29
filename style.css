@@ -457,15 +457,4 @@ body {
 #bookShelf {
   margin-top: 150px !important;
 }
-/* SPACE BETWEEN TOP 10 AND BOOK COLLECTION */
 
-.top-section {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-.bookshelf-spacer {
-  display: block;
-  width: 100%;
-  height: 220px;
-}

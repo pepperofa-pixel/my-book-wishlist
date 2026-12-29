@@ -45,28 +45,6 @@
       >
     </div>
 
-    <div class="data-buttons">
-      <button onclick="exportBooks()">Export</button>
-      <button onclick="document.getElementById('importFile').click()">Import</button>
-      <input
-        type="file"
-        id="importFile"
-        accept=".json"
-        hidden
-        onchange="importBooks(event)"
-      >
-    </div>
-  </div>
-
-  <section class="top-section">
-    <div class="section-heading">
-      <p class="eyebrow">THE BEST OF THE BEST</p>
-      <h2>Your top 10</h2>
-      <p class="section-description">Your favorite reads, all together.</p>
-    </div>
-    <div id="topTen" class="top-ten"></div>
-  </section>
-
   <div id="bookShelf" class="bookshelf"></div>
 
   <p id="emptyMessage" class="empty-message" hidden>

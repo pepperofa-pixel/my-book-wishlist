@@ -184,10 +184,7 @@ function deleteBook() {
 
 // SEARCH
 function searchBooks() {
-  const searchInput =
-    document.getElementById("searchInput") ||
-    document.getElementById("searchBar");
-
+  const searchInput = document.getElementById("searchInput");
   const search = searchInput.value.toLowerCase().trim();
 
   const results = books.filter(book => {

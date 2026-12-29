@@ -127,7 +127,7 @@ body {
 .top-ten {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 14px;
+  gap: 20px;
 }
 
 .top-book {

@@ -468,3 +468,6 @@ body {
   align-items: center;
   gap: 10px;
 }
+.top-section {
+  margin-bottom: 45px;
+}

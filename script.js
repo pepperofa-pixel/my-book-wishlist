@@ -189,6 +189,14 @@ function searchBooks() {
 
   const topSection = document.querySelector(".top-section");
 
+  if (topSection) {
+    if (search.length > 0) {
+      topSection.style.setProperty("display", "none", "important");
+    } else {
+      topSection.style.removeProperty("display");
+    }
+  }
+
   const results = books.filter(book => {
     const title = (book.title || "").toLowerCase();
     const author = (book.author || "").toLowerCase();
@@ -197,10 +205,6 @@ function searchBooks() {
   });
 
   displayBooks(results);
-
-  if (topSection) {
-    topSection.hidden = search.length > 0;
-  }
 }
 
 // SAVE DATA

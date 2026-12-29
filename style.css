@@ -452,3 +452,8 @@ body {
     height: 150px;
   }
 }
+/* SPACE BETWEEN TOP 10 AND MAIN BOOKSHELF */
+
+#bookShelf {
+  margin-top: 150px !important;
+}

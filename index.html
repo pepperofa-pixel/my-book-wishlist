@@ -63,8 +63,133 @@
     <h2>Top 10 books</h2>
   </div>
   <div id="topTen" class="top-ten"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="My Bookshelf">
+  <link rel="manifest" href="manifest.json">
+  <title>My Bookshelf</title>
+<link rel="stylesheet" href="/my-book-wishlist/style.css?v=17">
+  <header class="header">
+  <div class="header-inner">
+    <span class="brand">MY BOOKSHELF</span>
+    <span class="header-note">YOUR PERSONAL READING SPACE</span>
+  </div>
+</header>
+
+  <main class="main">
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR COLLECTION</p>
+      <h1>Books worth keeping.</h1>
+      <p class="welcome-text">Every story, all in one place.</p>
+      <button class="add-button" onclick="addBook()">＋ Add a book</button>
+    </section>
+
+
+    <section class="library-section">
+  <div class="library-heading">
+    <p class="eyebrow">ALL YOUR STORIES</p>
+    <h2>Your library</h2>
+    <p id="bookCount" class="book-count"></p>
+  </div>
+
+ <div class="library-controls">
+  <div class="search-box">
+    <span>⌕</span>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search titles or authors..."
+      oninput="searchBooks()"
+    >
+  </div>
+
+  <div class="data-buttons">
+    <button onclick="exportBooks()">Export</button>
+    <button onclick="document.getElementById('importFile').click()">Import</button>
+    <input
+      type="file"
+      id="importFile"
+      accept=".json"
+      hidden
+      onchange="importBooks(event)"
+    >
+  </div>
+</div>
+    
+<section class="top-section">
+  <div class="section-heading">
+    <p class="eyebrow">YOUR FAVORITES</p>
+    <h2>Top 10 books</h2>
+  </div>
+  <div id="topTen" class="top-ten"></div>
 </section>
   <div id="bookShelf" class="bookshelf"></div>
+
+  <p id="emptyMessage" class="empty-message" hidden>
+    No books found. Try another search.
+  </p>
+</section>
+
+
+      
+
+  </main>
+
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <button class="close-button" onclick="closeModal()" aria-label="Close">×</button>
+
+      <p class="eyebrow">YOUR BOOK DETAILS</p>
+      <h2>Edit book</h2>
+
+      <label for="title">Title</label>
+      <input id="title" type="text" placeholder="Book title">
+
+      <label for="author">Author</label>
+      <input id="author" type="text" placeholder="Author name">
+
+      <label for="rating">Your rating</label>
+      <select id="rating">
+        <option value="0">Not rated</option>
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+      </select>
+
+      <label for="status">Where is this book?</label>
+      <select id="status">
+        <option value="library">Library</option>
+        <option value="online">Online</option>
+        <option value="both">Both</option>
+        <option value="none">Neither</option>
+      </select>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="Your thoughts about this book..."></textarea>
+
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="favorite"> Top 10 favorite</label>
+        <label><input type="checkbox" id="read"> I've read this</label>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="delete-button" onclick="deleteBook()">Delete</button>
+        <button class="save-button" onclick="saveBook()">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/my-book-wishlist/script.js?v=11"></script>
+</body>
+</html>
 
   <p id="emptyMessage" class="empty-message" hidden>
     No books found. Try another search.

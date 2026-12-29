@@ -13,7 +13,7 @@ html, body {
 }
 
 body {
-  background: #ffffff;
+  background: #fff;
   color: #292824;
   font-family: 'DM Sans', sans-serif;
 }
@@ -45,7 +45,7 @@ body {
   letter-spacing: 1.5px;
 }
 
-/* MAIN LAYOUT */
+/* MAIN */
 
 .main {
   width: calc(100% - 50px);
@@ -99,15 +99,10 @@ body {
 
 /* TOP 10 */
 
-/* EXTRA SPACE BETWEEN TOP 10 AND LIBRARY */
-
 .top-section {
-  padding-bottom: 220px !important;
-  margin-bottom: 0 !important;
-}
-
-#bookShelf {
-  margin-top: 0 !important;
+  width: 100%;
+  padding: 0 0 220px;
+  margin: 0;
 }
 
 .section-heading,
@@ -221,6 +216,7 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(170px, 190px));
   justify-content: center;
   gap: 18px;
+  margin-top: 0;
 }
 
 /* LIQUID GLASS BOOK CARDS */

@@ -132,15 +132,30 @@ body {
 }
 
 .top-book {
+  position: relative;
   padding: 18px;
   min-height: 85px;
-  border: 1px solid #eeeae5;
-  border-radius: 12px;
+
+  background: rgba(245,245,247,0.55);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 18px rgba(40,45,60,0.05),
+    inset 0 1px 1px white;
+
   text-align: center;
   cursor: pointer;
-  background: white;
+  transition: all 0.25s ease;
 }
 
+.top-book:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(40,45,60,0.1);
+}
 .top-book-title {
   font-weight: 700;
   font-size: 13px;
@@ -177,11 +192,26 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 15px;
-  height: 48px;
-  border: 1px solid #eae8e4;
-  border-radius: 11px;
-  background: white;
+  padding: 0 17px;
+  height: 50px;
+
+  background: rgba(245, 245, 247, 0.65);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 16px;
+
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.035),
+    inset 0 1px 1px white;
+
+  transition: all 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-color: rgba(150, 170, 210, 0.5);
+  box-shadow: 0 0 0 4px rgba(150,170,210,0.12);
 }
 
 .search-box input {

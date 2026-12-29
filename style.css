@@ -523,3 +523,22 @@ body {
   border-top: 1px solid #eae8e4;
   position: relative;
 }
+/* TOP 10 SECTION SPACING */
+
+.top-section {
+  padding-top: 25px;
+  padding-bottom: 35px;
+}
+
+.top-section .eyebrow {
+  margin-bottom: 24px;
+}
+
+.top-section .section-heading h2 {
+  margin-bottom: 0;
+}
+
+.top-ten {
+  margin-top: 30px;
+  margin-bottom: 0;
+}
